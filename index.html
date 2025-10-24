@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY WEBSITE FINAL EXAM ON WST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar glass">
+    <div class="logo">FINAL EXAM.<span class="highlight">SEGALES CHRIS NIÑO</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="section home fade-in">
+    <div class="content">
+      <h1>Hi, this is my website. It’s simple, and it’s our final exam project. I made it in 5 hours of coding with the help of sources from GitHub, YouTube, and a friend who helped me with the CSS styling.</p>
+      <a href="#about" class="btn">Explore More</a>
+    </div>
+  </section>
+
+  <section id="about" class="section about fade-in">
+    <h2>About This Project</h2>
+    <p>This project is part of my final hands-on submission. It reflects clean layout, originality, and modern animation using CSS only. The interface mimics iOS 26 UI with subtle depth, blur, and glow effects.</p>
+    <div class="info-cards">
+      <div class="card glass">
+        <h3>Layout</h3>
+        <p>Well-structured and easy to navigate with perfect alignment.</p>
+      </div>
+      <div class="card glass">
+        <h3>Creativity</h3>
+        <p>Original, soft glow UI inspired by Apple design principles.</p>
+      </div>
+      <div class="card glass">
+        <h3>Functionality</h3>
+        <p>Buttons and links flow smoothly with animated transitions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact fade-in">
+    <h2>Contact Me</h2>
+    <p>If you’d like to reach out, feel free to send me an email below:</p>
+    <a href="mailto:yourname@gmail.com" class="btn">Send Email</a>
+  </section>
+
+  <footer class="glass">
+    <p>© <span id="year"></span> FINAL.SEGALES CHRIS NIÑO — All Rights Reserved</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let fromTop = window.scrollY + 100;
+      navLinks.forEach(link => {
+        const section = document.querySelector(link.hash);
+        if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
